@@ -1,0 +1,11 @@
+const cfg=window.AIMODE_CONFIG||{},ready=cfg.SUPABASE_URL&&!cfg.SUPABASE_URL.includes("YOUR-")&&cfg.SUPABASE_ANON_KEY&&!cfg.SUPABASE_ANON_KEY.includes("YOUR-"),db=ready?supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY):null;
+const samples=[
+{title:"Объясни сложную тему",category:"Учёба",body:"Объясни тему [ТЕМА] простым языком для ученика. Разбей объяснение на короткие шаги, приведи понятный пример и задай 3 вопроса для самопроверки."},
+{title:"Подготовь план на неделю",category:"Продуктивность",body:"Помоги составить реалистичный план на неделю из задач: [СПИСОК]. Расставь приоритеты, оцени время и оставь промежутки для отдыха."},
+{title:"Придумай идеи для проекта",category:"Творчество",body:"Предложи 10 оригинальных идей для проекта на тему [ТЕМА]. Для каждой укажи основную мысль, аудиторию и простой первый шаг."},
+{title:"Улучши мой текст",category:"Текст",body:"Отредактируй текст ниже: сохрани смысл и мой стиль, убери повторы, исправь ошибки и объясни главные изменения. Текст: [ВСТАВЬ ТЕКСТ]"}
+];
+let all=samples;const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function load(){if(db){let r=await db.from("prompts").select("id,title,category,body").eq("published",true).order("created_at",{ascending:false});if(!r.error&&r.data?.length)all=r.data}render()}
+function render(){let q=document.getElementById("prompt-search").value.toLowerCase(),cat=document.getElementById("prompt-category").value,items=all.filter(p=>(!cat||p.category===cat)&&`${p.title} ${p.body} ${p.category}`.toLowerCase().includes(q));document.getElementById("prompt-list").innerHTML=items.map(p=>`<article class="prompt-card"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.body)}</p><button class="btn btn-primary" data-copy="${esc(p.body)}">Скопировать промпт</button></article>`).join("")||'<div class="empty">Промпты не найдены.</div>';document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Скопировано ✓";setTimeout(()=>b.textContent="Скопировать промпт",1400)}catch{b.textContent="Скопируй вручную"}})}
+document.getElementById("prompt-search").oninput=render;document.getElementById("prompt-category").onchange=render;load();

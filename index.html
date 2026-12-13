@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIMODE — нейросети, AI-инструменты и промпты</title>
+<meta name="description" content="Каталог AI-инструментов, библиотека промптов и практические гайды по нейросетям.">
+<meta name="theme-color" content="#080f1d"><link rel="canonical" href="https://YOUR-DOMAIN.example/">
+<meta property="og:title" content="AIMODE — AI, but smarter."><meta property="og:description" content="AI-инструменты, промпты и инструкции в одном месте."><meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="app.js"></script>
+<script defer src="language.js"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">AM</span><span>AIMODE</span></a>
+<nav><a href="#catalog" data-i18n="tools">Инструменты</a><a href="prompts.html" data-i18n="prompts">Промпты</a><a href="guides.html" data-i18n="guides">Гайды</a><a href="articles.html" data-i18n="articles">Статьи</a><a href="profile.html" data-i18n="account">Кабинет</a></nav>
+<div class="account-actions"><span id="user-label" class="muted"></span><button id="auth-open" class="btn btn-ghost">Войти</button><button id="logout" class="btn btn-ghost hidden">Выйти</button></div></header>
+<main>
+<section class="hero"><div class="eyebrow">YOUR AI TOOLKIT</div><h1>Работай умнее.<br><span>Создавай больше.</span></h1><p>Понятный каталог нейросетей, полезные промпты и инструкции — без лишнего шума.</p><a class="btn btn-primary" href="#catalog">Исследовать каталог ↗</a><div class="hero-note">AI, but smarter. <i>•</i> Learn. Create. Improve.</div></section>
+<section class="section" id="catalog"><div class="section-heading"><div><div class="eyebrow">DISCOVER</div><h2>AI-инструменты</h2></div><span class="muted" id="tool-count">Каталог</span></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Найти инструмент…"><select id="category"><option value="">Все категории</option><option>Текст</option><option>Изображения</option><option>Поиск</option><option>Видео</option><option>Дизайн</option><option>Продуктивность</option></select></div><div id="tools" class="tool-grid"><div class="empty">Загружаем каталог…</div></div></section>
+<section class="section prompt-section"><div class="section-heading"><div><div class="eyebrow">PROMPT LIBRARY</div><h2>Библиотека промптов</h2></div><a class="small-link" href="prompts.html">Все промпты ↗</a></div><div id="featured-prompts" class="prompt-grid"><div class="empty">Загружаем промпты…</div></div></section>
+<section class="cta"><div class="eyebrow">AIMODE COMMUNITY</div><h2>Сохраняй полезное<br>в своём аккаунте.</h2><p>Войди, чтобы синхронизировать избранное между устройствами.</p><button class="btn btn-primary" id="cta-auth">Создать аккаунт</button></section>
+</main><footer><a class="brand" href="index.html"><span class="brand-mark">AM</span><span>AIMODE</span></a><span>AI, but smarter.</span><a href="privacy.html">Конфиденциальность</a></footer>
+<dialog id="auth-dialog"><form method="dialog" class="dialog-close"><button aria-label="Закрыть">×</button></form><div class="eyebrow">YOUR AIMODE ACCOUNT</div><h2 id="auth-title">Добро пожаловать</h2><p class="muted">Войди или создай аккаунт.</p><form id="auth-form"><label>Email<input type="email" id="email" required autocomplete="email"></label><label>Пароль<input type="password" id="password" required minlength="8" autocomplete="current-password"></label><button class="btn btn-primary full" id="auth-submit" type="submit">Войти</button></form><button class="text-button" id="auth-switch">Нет аккаунта? Зарегистрироваться</button><p class="notice" id="auth-message" aria-live="polite"></p></dialog>
+</body></html>
